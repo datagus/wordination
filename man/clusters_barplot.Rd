@@ -21,7 +21,7 @@ before passing the table to this function.}
 \item{maxclusters}{Integer. Number of maximum clusters to evaluate. Arrangements from 2 up to this
 value are created. Default is 21. If greater than 21, a custom color vector must be provided.}
 
-\item{printclusters}{Logical. If \code{TRUE} (default), the cluster size for each arrangement is printed
+\item{printclusters}{Logical. If \code{TRUE}, the cluster size for each arrangement is printed
 to the console. Default is \code{FALSE}.}
 
 \item{colores}{Character vector. Colors for the barplot.The length must be at least equal to
@@ -31,7 +31,7 @@ to the console. Default is \code{FALSE}.}
 Default is \code{FALSE}.}
 }
 \value{
-A barplot showing the cluster size distributions for each arrangement.
+Draws a barplot of cluster sizes for each arrangement. Invisibly returns a matrix of cluster sizes
 }
 \description{
 This function produces a grouped barplot showing the number of articles in each cluster across
