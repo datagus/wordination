@@ -95,8 +95,8 @@ ellipsis_plot <- function(subsets, final_cluster, colores = NULL, withborder = F
   clusteros <- cc2$cluster
   row.names(coordinates)<-row.names(cc2)
 
-  par(xpd = TRUE)
-  par(mar=c(2, 2, 0.1, 0.1))
+  oldpar <- par(xpd = TRUE, mar=c(2, 2, 0.1, 0.1))
+  on.exit(par(oldpar), add=TRUE)
   padding_x <- diff(range(final_cluster$DCA1)) * 0.15
   padding_y <- diff(range(final_cluster$DCA2)) * 0.15
   plot(final_cluster$DCA1, final_cluster$DCA2,

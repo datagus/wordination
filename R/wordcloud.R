@@ -102,8 +102,8 @@ wordcloud <- function(x, k, model, wordnumber = 5, colores = NULL,
   final_cluster <- cluster_dcap[which(apply(cluster_dcap[, 1:nk], 1, mean) > abmean), ]
   names(final_cluster)[names(final_cluster) == "temp5$pval"] <- "pvalue"
 
-  par(xpd = TRUE)
-  par(mar=c(2, 2, 0.1, 0.1))
+  oldpar <- par(xpd = TRUE, mar=c(2, 2, 0.1, 0.1))
+  on.exit(par(oldpar), add=TRUE)
   plot(final_cluster$DCA1, final_cluster$DCA2,
        xlim = c(min(final_cluster$DCA1) + xmin, max(final_cluster$DCA1) - xmax),
        ylim = c(min(final_cluster$DCA2) + ymin, max(final_cluster$DCA2) - ymax),
