@@ -8,7 +8,8 @@ Authors@R:
       person("Charlotte", "Gohr", email = "charlotte.gohr@leuphana.de", role = c("ctb")),
       person("Henrik", "von Wehrden", email = "henrik.von_wehrden@leuphana.de", role = c("aut", "cph")),
       person("NFDI4DS", role = c("fnd")))
-Description: Tools for text mining and ordination with clustering analysis of document collections. 
+Description: Applies ordinations and clustering methods from community ecology to text corpora, treating documents
+    as sample sites/plots and words (e.g., nouns) as species. 
     Converts PDF files to text, filters words by part-of-speech tags, and creates word abundance tables. 
     These are analysed with detrended correspondence analysis, Hill and Gauch (1980) <doi:10.1007/BF00048870>, 
     Ward hierarchical clustering, Ward (1963) <doi:10.1080/01621459.1963.10500845>, 
