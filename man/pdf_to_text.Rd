@@ -114,3 +114,8 @@ print(result_single$num_converted)
 unlink(temp_txt_dir, recursive = TRUE)
 
 }
+\seealso{
+For higher-quality PDF parsing, see
+\url{https://github.com/datagus/speedboat_reviews/tree/main/python_pdfmining}.
+Its text output can be used with \code{\link[=filter_words_in_text]{filter_words_in_text()}} and \code{\link[=import_words]{import_words()}}.
+}

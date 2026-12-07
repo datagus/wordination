@@ -51,6 +51,10 @@
 #'   \item{invalid_files}{Character vector of files that were not converted because they were classified as invalid.}
 #'   \item{invalid_folder}{Path to the folder with files that were not converted}
 #'
+#' @seealso For higher-quality PDF parsing, see
+#'  <https://github.com/datagus/speedboat_reviews/tree/main/python_pdfmining>.
+#'  Its text output can be used with [filter_words_in_text()] and [import_words()].
+#'
 #' @export
 #'
 #' @examples
