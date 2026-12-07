@@ -11,7 +11,7 @@
 #'  before passing the table to this function.
 #' @param maxclusters Integer. Number of maximum clusters to evaluate. Arrangements from 2 up to this
 #'  value are created. Default is 21. If greater than 21, a custom color vector must be provided.
-#' @param printclusters Logical. If \code{TRUE} (default), the cluster size for each arrangement is printed
+#' @param printclusters Logical. If \code{TRUE}, the cluster size for each arrangement is printed
 #'  to the console. Default is \code{FALSE}.
 #' @param colores Character vector. Colors for the barplot.The length must be at least equal to
 #' \code{maxclusters}. If \code{NULL} (default), a built-in palette of 21 colors is used.
@@ -21,7 +21,7 @@
 #' @importFrom stats cutree
 #' @importFrom graphics barplot
 #'
-#' @returns A barplot showing the cluster size distributions for each arrangement.
+#' @returns Draws a barplot of cluster sizes for each arrangement. Invisibly returns a matrix of cluster sizes
 #'
 #' @export
 #'
@@ -127,5 +127,5 @@ clusters_barplot <- function(x, maxclusters = 21, printclusters = FALSE, colores
     }
   }
 
-  return(bp)
+  invisible(tree_m)
 }
