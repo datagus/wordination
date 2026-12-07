@@ -54,7 +54,7 @@ clusters_barplot <- function(x, maxclusters = 21, printclusters = FALSE, colores
   # Log-transform and transpose (articles as rows)
   abundancet <- log(t(abundance)+1)
 
-  set.seed(123)
+
   modelclust<-agnes(abundancet, method = "ward")
 
   # Cut the tree at each level from 2 to maxclusters.

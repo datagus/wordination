@@ -121,7 +121,7 @@ ellipsis_plot <- function(subsets, final_cluster, colores = NULL, withborder = F
       }
     }
   }
-  set.seed(123)
+
 
   # Compute ellipse angle from covariance matrix eigenvectors
   #compute_angle <- function(cov_matrix) {

@@ -68,7 +68,7 @@ wordendro <- function(x, k, colores = NULL) {
   abundancet <- log(t(abundance) + 1)
   rownames(abundancet) <- iconv(rownames(abundancet), from = "UTF-8", to = "ASCII//TRANSLIT")
 
-  set.seed(123)
+
   modelclust <- agnes(abundancet, method = "ward")
   cutmodel <-cutree(modelclust, k = k)
 
