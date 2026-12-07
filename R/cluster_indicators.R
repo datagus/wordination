@@ -9,6 +9,7 @@
 #' A higher indicator value means that the cluster is highly unique while a lower value indicates the cluster is sparse
 #' or has more variance. If a cluster does not appear in the output, its indicator value is zero. If any cluster has an
 #' indicator of zero, the respective cluster arrangement should not be considered.
+#' P-values are based on random permutations (see `numitr`). Call `set.seed()` beforehand for reproducible results.
 #'
 #' @param x Data frame. The abundance table with words as rows and articles as columns.
 #'  All columns must be numeric. The table should not be scaled or normalized beforehand.
@@ -30,6 +31,10 @@
 #'
 #' @examples
 #' data(transformative_abundance)
+#'
+#' # set a seed so the permutation p-values are reproducible
+#' set.seed(123)
+#'
 #' #Selecting 6 clusters
 #' cluster_indicators(transformative_abundance, k = 6, numitr=99)
 #'
@@ -44,7 +49,7 @@ cluster_indicators <- function(x,k, numitr=1000){
   #Log-transform and transpose (articles as rows)
   abundancet <- log(t(abundance) + 1)
 
-  set.seed(123)
+
   #running the clustering
   modelclust<-agnes(abundancet, method = "ward")
   cutmodel <-cutree(modelclust, k = k)

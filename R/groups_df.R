@@ -23,6 +23,9 @@
 #' @importFrom stats cutree
 #' @importFrom labdsv indval
 #'
+#' @details
+#' P-values are based on random permutations (see `numitr`). Call `set.seed()` beforehand for reproducible results.
+#'
 #' @returns A data frame with three columns:
 #' \describe{
 #'   \item{article}{Character. The article filename.}
@@ -40,6 +43,9 @@
 #'
 #' #running the dca first
 #' model <- run_dca(transformative_abundance)
+#'
+#' # set a seed so the permutation p-values are reproducible
+#' set.seed(123)
 #'
 #' #considering only 5 clusters
 #' gdf <- groups_df(transformative_abundance, k = 5, model = model, numitr=99)
@@ -60,7 +66,7 @@ groups_df <- function(x, k, model, wordnumber = 5,
   # Log-transform and transpose (articles as rows)
   abundancet <- log(t(abundance)+1)
 
-  set.seed(123)
+
   modelclust <- agnes(abundancet, method = "ward")
   cutmodel <- cutree(modelclust, k = k)
   temp5 <- labdsv::indval(abundancet, cutmodel, numitr = numitr)
