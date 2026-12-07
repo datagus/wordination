@@ -21,6 +21,8 @@ knitr::opts_chunk$set(
 
 ```{r setup}
 library(wordination)
+# indval() uses random permutations for p-values; set a seed to make the results below reproducible
+set.seed(123)
 ```
 
 # Introduction
