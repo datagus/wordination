@@ -68,7 +68,7 @@ abundance_table <-function(articles, papers_titles, npapers, articles_length){
   deleted_papers <- 0 #to keep a count of deleted articles or dataframes: dataframes with zero words/rows
   new_articles <- articles #copy of the list of dataframes, needed if there are dataframes to be deleted
 
-  print("Checking for empty dataframes")
+  message("Checking for empty dataframes")
   pb <- txtProgressBar(min = 0, max = 100, char = "=", style = 3) #Progressbar
   for (i in 1:end){
     if(length(row.names(articles[[i]])!=0)){
@@ -88,7 +88,7 @@ abundance_table <-function(articles, papers_titles, npapers, articles_length){
   articles <- new_articles #updating the list of dataframes in case one was removed.
 
   # 5.-Merge the frequency tables of all articles iteratively into one abundance table
-  print("Creating abundance_table")
+  message("Creating abundance_table")
   pb <- txtProgressBar(min = 0, max = 100, char = "=", style = 3)
 
   # Check how many valid papers remain
@@ -117,7 +117,7 @@ abundance_table <-function(articles, papers_titles, npapers, articles_length){
   abundance_raw <- abundance_raw[order(row.names(abundance_raw)), , drop = FALSE] #Added drop = FALSE to prevent 1-column dataframe from becoming a vector
 
   # 6.-Replace NAs with 0 and compute summary table
-  print("Refining abundance table")
+  message("Refining abundance table")
   pb <- txtProgressBar(min = 0, max = 100, char = "=", style = 3)
   for (i in 1:npapers) {
     abundance_raw[is.na(abundance_raw[, i]), i] <- 0

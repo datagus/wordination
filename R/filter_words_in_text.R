@@ -199,6 +199,5 @@ show_pos_tags <- function() {
     stringsAsFactors = FALSE
   )
 
-  print(tags, row.names = FALSE)
-  invisible(tags)
+  tags
 }

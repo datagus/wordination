@@ -60,7 +60,7 @@ import_words <- function(folder_path, remove_papers = c(), words_to_ignore=nullf
   remove_papers <- file.path(folder_path, remove_papers)
 
   condicional <- TRUE
-  print("Importing files")
+  message("Importing files")
   pb <- txtProgressBar(min = 0, max = 100, char = "=", style = 3)
 
   outliers_length <- 0
@@ -98,14 +98,14 @@ import_words <- function(folder_path, remove_papers = c(), words_to_ignore=nullf
     # Iteratively remove files with extreme word counts (boxplot outliers)
     if (remove_outliers == TRUE) {
       if (length(boxplot.stats(article_length)$out) > 0) {
-        print("Removing outliers")
+        message("Removing outliers")
         to_remove <- boxplot.stats(article_length)$out
         outliers_length <- outliers_length + length(to_remove)
         remove_papers <- append(remove_papers, papers_titles[article_length %in% to_remove])
         condicional <- remove_outliers
       } else {
         condicional <- FALSE
-        print(paste0("A total of ", outliers_length, " outliers were removed"))
+        message("A total of ", outliers_length, " outliers were removed")
         remove_papers2 <- basename(remove_papers)
       }
     } else {
