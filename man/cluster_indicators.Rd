@@ -31,9 +31,14 @@ applied to textual abundance data. Clustering is performed internally using Ward
 A higher indicator value means that the cluster is highly unique while a lower value indicates the cluster is sparse
 or has more variance. If a cluster does not appear in the output, its indicator value is zero. If any cluster has an
 indicator of zero, the respective cluster arrangement should not be considered.
+P-values are based on random permutations (see \code{numitr}). Call \code{set.seed()} beforehand for reproducible results.
 }
 \examples{
 data(transformative_abundance)
+
+# set a seed so the permutation p-values are reproducible
+set.seed(123)
+
 #Selecting 6 clusters
 cluster_indicators(transformative_abundance, k = 6, numitr=99)
 

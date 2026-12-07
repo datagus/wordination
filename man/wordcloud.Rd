@@ -81,11 +81,17 @@ Words are colored by cluster memebership and positioned according to their DCA c
 Clustering is performed internally using Ward's method, and words are selected based on their
 indicator values and p-values from \code{\link[labdsv]{indval}}.
 }
+\details{
+P-values are based on random permutations (see \code{numitr}). Call \code{set.seed()} beforehand for reproducible results.
+}
 \examples{
 data(transformative_abundance)
 
 #running a DCA first
 model <- run_dca(transformative_abundance)
+
+# set a seed so the permutation p-values are reproducible
+set.seed(123)
 
 #considering only 6 clusters
 wc <- wordcloud(transformative_abundance, k = 5, model = model,

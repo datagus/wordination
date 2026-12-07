@@ -51,11 +51,17 @@ to which cluster and what words characterize each cluster. Clustering is perform
 internally using Ward's method via \code{\link[cluster]{agnes}}, and words are selected
 based on their indicator values from \code{\link[labdsv]{indval}}.
 }
+\details{
+P-values are based on random permutations (see \code{numitr}). Call \code{set.seed()} beforehand for reproducible results.
+}
 \examples{
 data(transformative_abundance)
 
 #running the dca first
 model <- run_dca(transformative_abundance)
+
+# set a seed so the permutation p-values are reproducible
+set.seed(123)
 
 #considering only 5 clusters
 gdf <- groups_df(transformative_abundance, k = 5, model = model, numitr=99)
