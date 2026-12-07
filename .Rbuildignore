@@ -6,3 +6,4 @@
 ^\.claude$
 ^running_script_dev\.R$
 ^cran-comments\.md$
+^CRAN-SUBMISSION$
